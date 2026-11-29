@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-FOOTER = "\n---\n**Descarga:** el archivo adjunto. Comprueba la descarga con `sha256sum -c SHA256SUMS`.\n"
+FOOTER = "\n---\n**Descarga:** el zip (AppImage, README y licencia) o el AppImage suelto. Comprueba la descarga con `sha256sum -c --ignore-missing SHA256SUMS`.\n"
 
 
 def section(text: str, version: str) -> str:

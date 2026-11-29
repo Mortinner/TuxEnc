@@ -53,7 +53,7 @@ srv.slow = 0.02
 os.environ[updater.API_OVERRIDE_ENV] = srv.base + "/api/releases"
 notes = ("\n### Añadido\n- **Actualizaciones desde la propia app**, comprobadas con SHA-256.\n"
          "- Volver a la versión anterior desde Preferencias.\n\n### English\n- Added: in-app updates.\n\n---\n"
-         "**Descarga:** el archivo adjunto. Comprueba la descarga con `sha256sum -c SHA256SUMS`.\n")
+         "**Descarga:** el zip (AppImage, README y licencia) o el AppImage suelto. Comprueba la descarga con `sha256sum -c --ignore-missing SHA256SUMS`.\n")
 srv.publish(VERSION, notes="versión actual")
 srv.publish(NEW, zip_bytes=make_zip(NEW, payload=NEW_BYTES), notes=notes)
 

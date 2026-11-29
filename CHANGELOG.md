@@ -4,6 +4,20 @@ Todos los cambios importantes de TuxEnc se anotan aquí. El formato sigue [Keep 
 
 All notable changes to TuxEnc are listed here (Spanish first, English below each version).
 
+## [1.3.8] - 2026-11-29
+
+### Cambiado
+- **Ficha de la aplicación nueva** (la que muestran las tiendas de software y AppImageHub): descripción completa en inglés y en español, cinco capturas con su pie de foto, y enlaces a la web del proyecto y a dónde avisar de fallos.
+- **Descripción del menú:** «Convierte, renombra y ordena varios vídeos a la vez».
+- **English aparece antes que Español** en los desplegables de idioma (interfaz y títulos). El inglés pasa a ser el idioma principal de la aplicación.
+- **La Release incluye también el AppImage suelto**, además del zip, con su suma en `SHA256SUMS`. Es lo que necesita AppImageHub; el actualizador sigue usando el zip.
+
+### English
+- Changed: new app metadata for software centres and AppImageHub (full description in English and Spanish, five captioned screenshots, homepage and bug tracker links).
+- Changed: menu description is now “Convert, rename and organise several videos at once”.
+- Changed: English is listed before Spanish in the language menus.
+- Changed: each Release also ships the bare AppImage, listed in `SHA256SUMS`; the updater still uses the zip.
+
 ## [1.3.7] - 2026-11-28
 
 ### Añadido
