@@ -104,7 +104,7 @@ def env(tmp_path, monkeypatch):
 
 
 NOTES = ("\n### Corregido\n- Arreglo en español.\n\n### English\n- Fix in English.\n\n---\n"
-         "**Descarga:** el archivo adjunto. Comprueba la descarga con `sha256sum -c SHA256SUMS`.\n")
+         "**Descarga:** el zip (AppImage, README y licencia) o el AppImage suelto. Comprueba la descarga con `sha256sum -c --ignore-missing SHA256SUMS`.\n")
 
 
 def test_check_lists_only_newer_published_versions(env):

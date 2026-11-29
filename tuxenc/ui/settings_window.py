@@ -250,7 +250,7 @@ class SettingsWindow(QDialog):
         lay.setSpacing(10)
         lay.addWidget(_section(tr("ui_language")))
         self.lang = QComboBox()
-        for label, data in ((tr("lang_auto"), "auto"), ("Español", "es"), ("English", "en")):
+        for label, data in ((tr("lang_auto"), "auto"), ("English", "en"), ("Español", "es")):
             self.lang.addItem(label, data)
         lay.addWidget(self.lang)
         self.lang_note = _muted(tr("restart_needed"))

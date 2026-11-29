@@ -1,5 +1,5 @@
 pkgbase = tuxenc-bin
-	pkgdesc = Video transcoder like HandBrake: several conversions at once, with renaming for Jellyfin, Plex and Kodi
+	pkgdesc = Video converter that runs several conversions at once and renames for Jellyfin, Plex and Kodi
 	pkgver = 1.3.6
 	pkgrel = 1
 	url = https://github.com/Mortinner/TuxEnc

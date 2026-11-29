@@ -2,7 +2,7 @@ name: Publicar versión
 
 # Al fusionar en main un cambio de VERSION (tuxenc/__init__.py) que aún no tiene etiqueta:
 # pruebas → AppImage con las claves integradas → prueba de humo → etiqueta vX.Y.Z →
-# Release con el zip, SHA256SUMS y las notas del CHANGELOG, y atestación de procedencia.
+# Release con el zip, el AppImage suelto (para AppImageHub), SHA256SUMS y las notas del CHANGELOG, y atestación de procedencia.
 # Las versiones «-dev» no se publican. Si la etiqueta ya existe, no hace nada.
 # A mano (Actions → Publicar versión → Run workflow) con «ensayo» marcado: compila y prueba
 # el AppImage con las claves y lo deja como artefacto del run, sin etiqueta ni Release.
@@ -138,7 +138,7 @@ jobs:
           contenido="$(python3 -c 'import sys,zipfile; print("\n".join(sorted(zipfile.ZipFile(sys.argv[1]).namelist())))' "$zip")"
           esperado="$(printf "TuxEnc-$VERSION/%s\n" CHANGELOG.md LICENSE.txt README.md "TuxEnc-$VERSION-x86_64.AppImage" | sort)"
           [ "$contenido" = "$esperado" ] || { echo "Contenido inesperado en $zip:"; echo "$contenido"; exit 1; }
-          sha256sum "$zip" > SHA256SUMS
+          sha256sum "$zip" "TuxEnc-$VERSION-x86_64.AppImage" > SHA256SUMS
           cat SHA256SUMS
 
       - name: Guardar el zip del ensayo
@@ -175,4 +175,5 @@ jobs:
         run: |
           gh release create "v$VERSION" --verify-tag --latest \
             --title "TuxEnc $VERSION" --notes-file "$RUNNER_TEMP/notas.md" \
-            "dist/TuxEnc-$VERSION-linux-x86_64.zip" dist/SHA256SUMS
+            "dist/TuxEnc-$VERSION-linux-x86_64.zip" \
+            "dist/TuxEnc-$VERSION-x86_64.AppImage" dist/SHA256SUMS
