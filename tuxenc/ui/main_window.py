@@ -8,7 +8,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from PySide6.QtCore import QObject, Qt, QTimer, QUrl, Signal
-from PySide6.QtGui import QDesktopServices, QIcon, QPixmap
+from PySide6.QtGui import QDesktopServices, QGuiApplication, QIcon, QPixmap
 from PySide6.QtWidgets import (QCheckBox, QComboBox, QFileDialog, QFrame, QHBoxLayout,
                                QInputDialog, QLabel, QMainWindow, QMenu, QMessageBox,
                                QProgressBar, QPushButton, QSizePolicy, QStackedWidget,
@@ -102,8 +102,13 @@ class MainWindow(QMainWindow):
         self.setWindowTitle(f"{APP_NAME} {VERSION}")
         self.setWindowIcon(QIcon(str(ASSETS_DIR / "tuxenc-256.png")))
         self.setAcceptDrops(True)
-        self.resize(1180, 720)
-        self.setMinimumSize(820, 520)
+        # En pantallas pequeñas, que quepa entera (p. ej. 800×600, la de la prueba de AppImageHub)
+        screen = QGuiApplication.primaryScreen()
+        avail = screen.availableGeometry() if screen else None
+        width = min(1180, avail.width()) if avail else 1180
+        height = min(720, avail.height()) if avail else 720
+        self.setMinimumSize(min(820, width), min(520, height))
+        self.resize(width, height)
 
         self._build()
         self.rename = RenameController(self)

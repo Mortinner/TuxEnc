@@ -156,7 +156,7 @@ def _install_flow(cfg: Config, files: list[str]) -> bool:
     old = integration.installed_version() if update else ""
     if update and old == VERSION:
         return False                              # la misma versión: abrir sin preguntar
-    if not update and cfg.integration_prompted:
+    if not update and (cfg.integration_prompted or integration.desktop_integration_disabled()):
         return False
     running = _running()
     dlg = IntegrationDialog(update=update, old=old, running=running)

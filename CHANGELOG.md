@@ -4,6 +4,22 @@ Todos los cambios importantes de TuxEnc se anotan aquí. El formato sigue [Keep 
 
 All notable changes to TuxEnc are listed here (Spanish first, English below each version).
 
+## [1.3.9] - 2026-11-29
+
+### Corregido
+- **TuxEnc se cerraba sin abrir la ventana en sistemas con pocas bibliotecas de X11.** Faltaba `libxcb-xkb` (y otras extensiones de libxcb que necesita Qt) en el AppImage; ahora van dentro. Se vio en la prueba automática de AppImageHub, que usa un Ubuntu 22.04 mínimo. Al compilar se comprueba que ninguna biblioteca incluida pida una glibc más nueva que la 2.34.
+- **En pantallas pequeñas la ventana se salía de la pantalla.** Ahora, si la pantalla es más pequeña que el tamaño normal de la ventana (1180×720), se ajusta a ella.
+- **La ficha AppStream se valida al compilar**, igual que hace AppImageHub, y el `.desktop` va también en `usr/share/applications` dentro del AppImage, donde la busca el validador.
+
+### Cambiado
+- **Respeta la señal «no integrar» de AppImageKit.** Si existe `~/.local/share/appimagekit/no_desktopintegration` (o el mismo archivo en /etc o /usr/share), o `DESKTOPINTEGRATION=no`, TuxEnc no pregunta al abrirse si integrarse en el sistema; se puede hacer desde Preferencias.
+
+### English
+- Fixed: TuxEnc exited without a window on systems with few X11 libraries (missing `libxcb-xkb` and other libxcb extensions needed by Qt); they are now bundled. The build checks that no bundled library needs glibc newer than 2.34.
+- Fixed: on screens smaller than 1180×720 the window now fits the screen.
+- Fixed: the AppStream metadata is validated at build time, and the `.desktop` file is also in `usr/share/applications` inside the AppImage.
+- Changed: honours AppImageKit's `no_desktopintegration` file and `DESKTOPINTEGRATION=no`: TuxEnc does not ask to integrate on start (still available in Preferences).
+
 ## [1.3.8] - 2026-11-29
 
 ### Cambiado
