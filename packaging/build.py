@@ -78,8 +78,25 @@ QT_PLUGINS_KEEP = {
     "imageformats": {"libqsvg.so", "libqico.so", "libqjpeg.so", "libqgif.so"},
     "iconengines": None,
 }
+# Extensiones de libxcb que necesita el plugin xcb de Qt. libxcb, libX11 y libX11-xcb no
+# (están en la excludelist de AppImage: tienen que ser las del sistema). Tampoco libxkbcommon:
+# la de Ubuntu 24.04 pide glibc 2.38. Las demás piden glibc ≤ 2.14 (lo comprueba GLIBC_MAX).
+# Sin libxcb-xkb, en un sistema mínimo (la prueba de AppImageHub) no se abría la ventana.
 BUNDLED_SYS_LIBS = ["libxcb-icccm.so.4", "libxcb-image.so.0", "libxcb-keysyms.so.1",
-                    "libxcb-render-util.so.0", "libxcb-util.so.1", "libxkbcommon-x11.so.0"]
+                    "libxcb-render-util.so.0", "libxcb-util.so.1", "libxkbcommon-x11.so.0",
+                    "libxcb-xkb.so.1", "libxcb-randr.so.0", "libxcb-shape.so.0", "libxcb-sync.so.1",
+                    "libxcb-xfixes.so.0", "libxcb-shm.so.0", "libxcb-render.so.0"]
+GLIBC_MAX = (2, 34)
+
+
+def check_glibc(libs) -> None:
+    """Falla si alguna biblioteca incluida pide una glibc más nueva que GLIBC_MAX."""
+    for path in libs:
+        out = subprocess.run(["objdump", "-T", str(path)], check=True, capture_output=True, text=True).stdout
+        found = {tuple(int(x) for x in v.split(".")) for v in re.findall(r"GLIBC_(\d+(?:\.\d+)+)", out)}
+        need = max(found, default=(0,))
+        if need > GLIBC_MAX:
+            sys.exit(f"{path.name} pide glibc {'.'.join(map(str, need))} (máximo {'.'.join(map(str, GLIBC_MAX))})")
 
 
 def run(cmd, **kw):
@@ -213,6 +230,7 @@ def build():
     shutil.copy2(XCB_CURSOR / "libxcb-cursor.so.0.0.0", lib / "libxcb-cursor.so.0")
     for name in BUNDLED_SYS_LIBS:
         shutil.copy2(SYS_LIBDIR / name, lib / name, follow_symlinks=True)
+    check_glibc(sorted(lib.iterdir()))
 
     # Precompilar .pyc (el AppImage es de solo lectura)
     run([py / "bin" / "python3.12", "-m", "compileall", "-q", "-j", "0",
@@ -224,6 +242,9 @@ def build():
     apprun.chmod(0o755)
     desktop = (ROOT / "packaging" / "tuxenc.desktop").read_text()
     (APPDIR / "tuxenc.desktop").write_text(desktop)
+    apps = usr / "share" / "applications"          # donde lo busca appstreamcli validate-tree
+    apps.mkdir(parents=True)
+    (apps / "tuxenc.desktop").write_text(desktop)
     shutil.copy2(ROOT / "tuxenc" / "assets" / "tuxenc-256.png", APPDIR / "tuxenc.png")
     (APPDIR / ".DirIcon").symlink_to("tuxenc.png")
     meta = usr / "share" / "metainfo"
@@ -233,6 +254,11 @@ def build():
     icons.mkdir(parents=True)
     shutil.copy2(ROOT / "tuxenc" / "assets" / "tuxenc-256.png", icons / "tuxenc.png")
     shutil.copy2(FF_SRC / "LICENSE.txt", APPDIR / "LICENSE")
+    # La misma comprobación que hace AppImageHub (appdir-lint): ficha AppStream y .desktop juntos
+    if shutil.which("appstreamcli"):
+        run(["appstreamcli", "validate-tree", "--no-net", APPDIR])
+    else:
+        print("aviso: falta appstreamcli; no se valida la ficha AppStream")
 
     # Empaquetar
     DIST.mkdir(exist_ok=True)

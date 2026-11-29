@@ -41,6 +41,24 @@ def packaged() -> str:
     return ""
 
 
+NO_INTEGRATION_FILES = (Path("/etc/appimagekit/no_desktopintegration"),
+                        Path("/usr/share/appimagekit/no_desktopintegration"))
+
+
+def desktop_integration_disabled() -> bool:
+    """El sistema o el usuario han pedido que los AppImage no se integren solos.
+
+    Es la convención de AppImageKit: existe ``~/.local/share/appimagekit/no_desktopintegration``
+    (o el mismo archivo en /etc o /usr/share), o ``DESKTOPINTEGRATION`` vale 0, false o no.
+    La usan, por ejemplo, appimaged y la prueba de AppImageHub. Entonces TuxEnc no pregunta
+    al abrirse; integrarlo sigue disponible en Preferencias.
+    """
+    if os.environ.get("DESKTOPINTEGRATION", "").strip().lower() in ("0", "false", "no"):
+        return True
+    files = (DATA_HOME / "appimagekit" / "no_desktopintegration", *NO_INTEGRATION_FILES)
+    return any(f.exists() for f in files)
+
+
 def is_integrated() -> bool:
     return INSTALLED_APPIMAGE.exists() and (APPS_DIR / f"{APP_ID}.desktop").exists()
 
