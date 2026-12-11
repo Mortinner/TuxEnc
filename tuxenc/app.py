@@ -165,6 +165,13 @@ def _install_flow(cfg: Config, files: list[str]) -> bool:
             cfg.integration_prompted = True
             cfg.save()
         return False                              # «Ahora no»: se sigue como siempre
+    return _integrate_and_relaunch(files, shortcut=dlg.shortcut.isChecked() or update,
+                                   update=update, old=old, running=running)
+
+
+def _integrate_and_relaunch(files: list[str], *, shortcut: bool, update: bool, old: str,
+                            running: bool) -> bool:
+    """Integra este AppImage y abre la copia instalada. True si este proceso ya terminó."""
     pending: list[str] = []
     if running:
         state, pending = _ask_running_to_quit()
@@ -175,7 +182,7 @@ def _install_flow(cfg: Config, files: list[str]) -> bool:
             QMessageBox.information(None, APP_NAME, tr("update_cancelled_busy"))
             return True
     try:
-        integration.integrate(desktop_shortcut=dlg.shortcut.isChecked() or update)
+        integration.integrate(desktop_shortcut=shortcut)
     except Exception as exc:  # noqa: BLE001
         QMessageBox.warning(None, APP_NAME, tr("integrate_fail", err=str(exc)))
         files.extend(f for f in pending if f not in files)
@@ -186,6 +193,30 @@ def _install_flow(cfg: Config, files: list[str]) -> bool:
     allf = list(dict.fromkeys(pending + files))
     relaunch(str(integration.INSTALLED_APPIMAGE), allf, {JUST_INSTALLED: (old or "?") if update else "first"})
     return True
+
+
+def _welcome_flow(cfg: Config, files: list[str]) -> bool:
+    """Primer arranque: idioma (y, si toca, integrar). True si este proceso ya terminó.
+
+    Si el sistema pide no integrar los AppImage (appimaged, la prueba de AppImageHub…), no se
+    muestra nada: se aplica el idioma del sistema y se abre directamente la ventana principal."""
+    from . import welcome
+    from .ui.dialogs import WelcomeDialog
+    system = i18n.detect_system_lang()
+    if integration.desktop_integration_disabled():
+        welcome.apply(cfg, system)
+        i18n.set_language(cfg.ui_lang)
+        return False
+    offer = (integration.running_from_appimage() and not integration.running_installed_copy()
+             and not integration.is_integrated())
+    dlg = WelcomeDialog(system, offer)
+    dlg.exec()                                    # cerrarla también vale como «Empezar»
+    welcome.apply(cfg, dlg.chosen())
+    i18n.set_language(cfg.ui_lang)
+    if dlg.wants_integration():
+        return _integrate_and_relaunch(files, shortcut=dlg.shortcut.isChecked(), update=False,
+                                       old="", running=_running())
+    return False
 
 
 def _send_to_running(files: list[str]) -> bool:
@@ -217,6 +248,9 @@ def main() -> int:
 
     files = [os.path.abspath(a) for a in args if not a.startswith("-") and os.path.exists(a)]
     app = _make_app()
+    if not cfg.welcome_done and not _running():
+        if _welcome_flow(cfg, files):
+            return 0
     if _install_flow(cfg, files):
         return 0
     if _send_to_running(files):

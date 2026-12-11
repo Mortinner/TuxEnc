@@ -663,6 +663,25 @@ STRINGS: dict[str, tuple[str, str]] = {
     "sys_built": ("Fecha de compilación", "Build date"),
     "sys_hw": ("Aceleración por hardware incluida", "Built with support for"),
 
+    # bienvenida (primer arranque)
+    "welcome_title": ("Bienvenido a TuxEnc", "Welcome to TuxEnc"),
+    "welcome_text": ("<b>¿En qué idioma quieres usar TuxEnc?</b><br><br>"
+                     "Se usará para la interfaz, para los títulos de series y películas al "
+                     "renombrar, y como idioma preferido de audio y subtítulos. Cada cosa se puede "
+                     "cambiar después en Preferencias.",
+                     "<b>Which language do you want to use TuxEnc in?</b><br><br>"
+                     "It is used for the interface, for show and movie titles when renaming, "
+                     "and as the preferred language for audio and subtitles. You can change each "
+                     "of them later in Preferences."),
+    "welcome_lang": ("Idioma", "Language"),
+    "welcome_integrate": ("Añadir TuxEnc al menú de aplicaciones (junto con «Desinstalar TuxEnc»)",
+                          "Add TuxEnc to the applications menu (together with “Uninstall TuxEnc”)"),
+    "welcome_integrate_note": ("TuxEnc se copiará a una carpeta propia, así que después puedes "
+                               "borrar lo que has descargado.",
+                               "TuxEnc will be copied to its own folder, so you can delete what "
+                               "you downloaded afterwards."),
+    "welcome_start": ("Empezar", "Start"),
+
     # primer arranque / integración
     "integrate_q_title": ("Bienvenido a TuxEnc", "Welcome to TuxEnc"),
     "integrate_q": ("<b>¿Integrar TuxEnc en el sistema?</b><br><br>"

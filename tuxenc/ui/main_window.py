@@ -360,7 +360,8 @@ class MainWindow(QMainWindow):
 
     # ================================================================== presets
     def _reload_presets(self) -> None:
-        self.presets = builtin_presets(ui_lang(), self.available) + load_user_presets()
+        self.presets = (builtin_presets(ui_lang(), self.available, self.cfg.lang_defaults())
+                        + load_user_presets())
         self.preset_combo.blockSignals(True)
         self.preset_combo.clear()
         builtin = [p for p in self.presets if p.builtin]
