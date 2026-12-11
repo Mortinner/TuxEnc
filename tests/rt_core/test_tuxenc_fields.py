@@ -18,7 +18,10 @@ def test_initial_rules():
     assert initial_of("El Padrino") == "P"
     assert initial_of("Ágora") == "A"
     assert initial_of("Ñu") == "N"
-    assert initial_of("300") == "0-9"
+    assert initial_of("300") == "Numbers"
+    assert initial_of("300", lang="en") == "Numbers"
+    assert initial_of("5 días de guerra", lang="es") == "Numeros"
+    assert initial_of("1917", lang="xx") == "Numbers"      # idioma sin traducción → inglés
     assert initial_of("L'Odyssée") == "O"
     assert initial_of("The") == "T"          # un artículo solo no se salta
     assert initial_of("") == "#"
@@ -55,3 +58,11 @@ def test_settings_roundtrip_skip_articles(tmp_path):
     p = tmp_path / "c.json"
     Settings(skip_articles=False).save(p)
     assert Settings.load(p).skip_articles is False
+
+
+def test_peliculas_con_numero_van_a_la_carpeta_de_numeros_del_idioma():
+    from tuxenc.library import LIB_MOVIE
+    for lang, folder in (("es", "Numeros"), ("en", "Numbers")):
+        ctx = NameContext(title="5 días de guerra", year=2011, resolution="1080p",
+                          initial=initial_of("5 días de guerra", lang=lang))
+        assert render(LIB_MOVIE, ctx, ".mkv") == f"{folder}/5 días de guerra (2011) - [1080p].mkv"

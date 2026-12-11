@@ -29,6 +29,7 @@ __all__ = [
     "SAMPLE_MOVIE_CONTEXT",
     "SAMPLE_SERIES_CONTEXT",
     "initial_of",
+    "numbers_folder",
     "TemplateError",
     "render",
     "sanitize_component",
@@ -78,8 +79,20 @@ _ARTICLES = frozenset({"the", "a", "an", "el", "la", "los", "las", "lo", "un", "
                        "le", "les", "il", "der", "die", "das"})
 
 
-def initial_of(text: str, skip_articles: bool = True) -> str:
-    """Letra para carpetas alfabéticas: «Babel» -> B, «The Batman» -> B (o T), «Ágora» -> A, «300» -> 0-9."""
+# Carpeta de los títulos que empiezan por número, en el idioma de los títulos (sin tildes, para
+# que el nombre sea igual en cualquier sistema de archivos). Al añadir un idioma, se añade aquí.
+NUMBERS_FOLDER = {"es": "Numeros", "en": "Numbers"}
+
+
+def numbers_folder(lang: str | None) -> str:
+    return NUMBERS_FOLDER.get(lang or "", NUMBERS_FOLDER["en"])
+
+
+def initial_of(text: str, skip_articles: bool = True, lang: str | None = None) -> str:
+    """Letra para carpetas alfabéticas: «Babel» -> B, «The Batman» -> B (o T), «Ágora» -> A.
+
+    Si empieza por número («300», «5 días de guerra»), la carpeta de números en el idioma
+    ``lang``: Numeros en español, Numbers en inglés (y en cualquier idioma sin traducción)."""
     words = (text or "").split()
     if skip_articles and len(words) > 1 and words[0].casefold().strip("'’") in _ARTICLES:
         words = words[1:]
@@ -88,7 +101,7 @@ def initial_of(text: str, skip_articles: bool = True) -> str:
         rest = rest[2:]
     for ch in rest:
         if ch.isdigit():
-            return "0-9"
+            return numbers_folder(lang)
         if ch.isalpha():
             base = unicodedata.normalize("NFD", ch)[0]
             return base.upper() if base.isascii() else ch.upper()

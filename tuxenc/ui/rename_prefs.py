@@ -274,7 +274,8 @@ class RenamePrefs(QWidget):
         tpl = edit.text()
         base = SAMPLE_SERIES_CONTEXT if series else SAMPLE_MOVIE_CONTEXT
         ctx = replace(base, initial=initial_of(base.series if series else base.title,
-                                               self.lib.settings.skip_articles))
+                                               self.lib.settings.skip_articles,
+                                               self.lib.settings.language))
         try:
             out = render(tpl, ctx, ".mkv")
         except TemplateError as exc:
