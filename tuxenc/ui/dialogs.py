@@ -198,6 +198,70 @@ class IntegrationDialog(QDialog):
         lay.addWidget(bb)
 
 
+class WelcomeDialog(QDialog):
+    """Bienvenida del primer arranque: idioma y, si toca, integrar en el sistema.
+
+    Los textos cambian al momento al elegir otro idioma en el desplegable."""
+
+    def __init__(self, preselect: str, offer_integration: bool, parent=None):
+        super().__init__(parent)
+        from ..welcome import UI_LANGUAGES
+        self.setMinimumWidth(520)
+        lay = QVBoxLayout(self)
+        top = QHBoxLayout()
+        top.addWidget(_icon_label(80), 0, Qt.AlignTop)
+        self.text = QLabel()
+        self.text.setWordWrap(True)
+        self.text.setTextFormat(Qt.RichText)
+        top.addWidget(self.text, 1)
+        lay.addLayout(top)
+        row = QHBoxLayout()
+        self.lang_label = QLabel()
+        self.lang = QComboBox()
+        for code, name in UI_LANGUAGES:
+            self.lang.addItem(name, code)
+        i = self.lang.findData(preselect)
+        self.lang.setCurrentIndex(i if i >= 0 else 0)
+        row.addWidget(self.lang_label)
+        row.addWidget(self.lang, 1)
+        lay.addLayout(row)
+        self.integrate = QCheckBox()
+        self.integrate.setChecked(True)
+        self.shortcut = QCheckBox()
+        self.shortcut.setChecked(True)
+        self.note = QLabel()
+        self.note.setWordWrap(True)
+        self.note.setObjectName("Muted")
+        for w in (self.integrate, self.shortcut, self.note):
+            w.setVisible(offer_integration)
+            lay.addWidget(w)
+        self.integrate.toggled.connect(self.shortcut.setEnabled)
+        bb = QDialogButtonBox()
+        self.ok = bb.addButton("", QDialogButtonBox.AcceptRole)
+        self.ok.setObjectName("Primary")
+        bb.accepted.connect(self.accept)
+        lay.addWidget(bb)
+        self.lang.currentIndexChanged.connect(self._retranslate)
+        self._retranslate()
+
+    def chosen(self) -> str:
+        return self.lang.currentData()
+
+    def wants_integration(self) -> bool:
+        return self.integrate.isVisible() and self.integrate.isChecked()
+
+    def _retranslate(self) -> None:
+        lang = self.chosen()
+        t = lambda key: i18n.tr_in(lang, key)  # noqa: E731
+        self.setWindowTitle(t("welcome_title"))
+        self.text.setText(t("welcome_text"))
+        self.lang_label.setText(t("welcome_lang"))
+        self.integrate.setText(t("welcome_integrate"))
+        self.shortcut.setText(t("with_shortcut"))
+        self.note.setText(t("welcome_integrate_note"))
+        self.ok.setText(t("welcome_start"))
+
+
 class CountdownDialog(QDialog):
     """Cuenta atrás antes de suspender o apagar (siempre se puede cancelar)."""
 

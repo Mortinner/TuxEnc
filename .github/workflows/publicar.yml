@@ -177,4 +177,5 @@ jobs:
           gh release create "v$VERSION" --verify-tag --latest \
             --title "TuxEnc $VERSION" --notes-file "$RUNNER_TEMP/notas.md" \
             "dist/TuxEnc-$VERSION-linux-x86_64.zip" \
-            "dist/TuxEnc-$VERSION-x86_64.AppImage" dist/SHA256SUMS
+            "dist/TuxEnc-$VERSION-x86_64.AppImage" \
+            "dist/TuxEnc-$VERSION-x86_64.AppImage.zsync" dist/SHA256SUMS

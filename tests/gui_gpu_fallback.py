@@ -37,9 +37,13 @@ def pump(sec=0.3):
         time.sleep(0.02)
 
 
+# La detección real de la gráfica se lanza al crear la ventana, en otro hilo: hay que anularla
+# antes, en la clase. Si no, su resultado (sin GPU) llega a mitad de la prueba y la falsea.
+mw.MainWindow._start_hw_detection = lambda self: None
+
+
 def window():
     w = mw.MainWindow(Config.load())
-    w._start_hw_detection = lambda: None
     w.show()
     pump()
     return w

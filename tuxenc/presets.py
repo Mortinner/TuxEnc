@@ -64,12 +64,14 @@ _BUILTIN = [
 ]
 
 
-def builtin_presets(lang: str, available: list[str] | None) -> list[Preset]:
+def builtin_presets(lang: str, available: list[str] | None,
+                    langs: dict | None = None) -> list[Preset]:
+    """``langs``: idiomas de audio y subtítulos por defecto (``Config.lang_defaults()``)."""
     out = []
     for key, es, en, kw in _BUILTIN:
         if available is not None and kw["video_encoder"] not in available:
             continue
-        out.append(Preset(f"builtin:{key}", es if lang == "es" else en, _s(**kw), True))
+        out.append(Preset(f"builtin:{key}", es if lang == "es" else en, _s(**{**(langs or {}), **kw}), True))
     return out
 
 

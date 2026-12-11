@@ -39,6 +39,9 @@ EOF
 echo "▶ La ventana arranca (15 s sin pantalla)"
 export XDG_CONFIG_HOME="$WORK/c" XDG_CACHE_HOME="$WORK/k" XDG_STATE_HOME="$WORK/s" XDG_DATA_HOME="$WORK/d"
 export QT_QPA_PLATFORM=offscreen PYTHON_KEYRING_BACKEND=keyring.backends.null.Keyring
+# Como la prueba de AppImageHub: sin integración, así no sale la bienvenida y se abre la
+# ventana principal (si no, se quedaría esperando en la bienvenida y la prueba no diría nada)
+mkdir -p "$WORK/d/appimagekit" && touch "$WORK/d/appimagekit/no_desktopintegration"
 set +e
 timeout 15 "$R/AppRun" >"$WORK/app.log" 2>&1
 rc=$?

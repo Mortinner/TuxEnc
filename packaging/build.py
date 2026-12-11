@@ -28,6 +28,9 @@ PY_SRC = DL / "pys" / "cpython-3.12.13-linux-x86_64-gnu"
 FF_SRC = DL / "rel-8.1" / "ffmpeg-n8.1-latest-linux64-gpl-shared-8.1"
 RUNTIME = DL / "runtime-x86_64"
 APPIMAGETOOL = DL / "appimagetool"
+# Para AppImageUpdate, Gear Lever y similares: buscan en la última Release de GitHub el .zsync
+# del AppImage suelto. El actualizador propio de TuxEnc no lo usa (sigue con el zip).
+UPDATE_INFO = "gh-releases-zsync|Mortinner|TuxEnc|latest|TuxEnc-*-x86_64.AppImage.zsync"
 XCB_CURSOR = DL / "debs" / "j" / "usr" / "lib" / "x86_64-linux-gnu"
 SYS_LIBDIR = Path("/lib/x86_64-linux-gnu")
 PIP = os.environ.get("TUXENC_PIP", "").split() or [sys.executable, "-m", "pip"]
@@ -265,11 +268,30 @@ def build():
     out = DIST / f"TuxEnc-{VERSION}-x86_64.AppImage"
     rm(out)
     env = dict(os.environ, ARCH="x86_64", APPIMAGE_EXTRACT_AND_RUN="1")
+    zsync = out.with_name(out.name + ".zsync")
+    rm(zsync)
     run([APPIMAGETOOL, "--appimage-extract-and-run", "--runtime-file", RUNTIME,
          "--comp", "zstd", "--mksquashfs-opt", "-Xcompression-level", "--mksquashfs-opt", "19",
-         "--no-appstream", APPDIR, out], env=env)
+         "-u", UPDATE_INFO, "--no-appstream", APPDIR, out], env=env, cwd=DIST)
     out.chmod(0o755)
+    check_update_info(out, zsync)
     make_zip(out)
+
+
+def check_update_info(appimage: Path, zsync: Path) -> None:
+    """La información de actualización va dentro del AppImage y el .zsync existe y lo describe."""
+    # Sin APPIMAGE_EXTRACT_AND_RUN: con esa variable el runtime ejecuta la aplicación en vez de
+    # atender sus propias opciones. --appimage-updateinformation no necesita FUSE.
+    env = {k: v for k, v in os.environ.items() if k != "APPIMAGE_EXTRACT_AND_RUN"}
+    got = subprocess.run([str(appimage), "--appimage-updateinformation"], check=True,
+                         capture_output=True, text=True, env=env).stdout.strip()
+    if got != UPDATE_INFO:
+        sys.exit(f"información de actualización inesperada: {got!r}")
+    if not zsync.is_file():
+        sys.exit(f"no se generó {zsync.name} (¿falta zsyncmake en appimagetool?)")
+    head = zsync.read_bytes()[:2048].decode("latin-1")
+    if f"Filename: {appimage.name}" not in head or f"URL: {appimage.name}" not in head:
+        sys.exit(f"{zsync.name} no apunta a {appimage.name}:\n{head[:400]}")
 
 
 def make_zip(appimage: Path):

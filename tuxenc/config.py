@@ -29,6 +29,8 @@ class Config:
     last_preset: str = "builtin:hevc_quality"
     settings: dict = field(default_factory=dict)
     integration_prompted: bool = False
+    welcome_done: bool = False            # bienvenida del primer arranque (idioma) ya vista
+    default_langs: list = field(default_factory=list)  # idiomas de audio/subtítulos por defecto
     appimage_copy_asked: bool = False     # paquete del sistema: ya se ofreció quitar la copia AppImage
     engines_notice_shown: bool = False   # aviso «buscadores listos» del primer arranque
     last_dir: str = ""
@@ -40,7 +42,15 @@ class Config:
     update_skip: str = ""               # versión que el usuario pidió saltar
 
     def encode_settings(self) -> EncodeSettings:
-        return EncodeSettings.from_dict(self.settings) if self.settings else EncodeSettings()
+        if self.settings:
+            return EncodeSettings.from_dict(self.settings)
+        return EncodeSettings(**self.lang_defaults())
+
+    def lang_defaults(self) -> dict:
+        """Idiomas de audio y subtítulos elegidos en la bienvenida (vacío: los de siempre)."""
+        if not self.default_langs:
+            return {}
+        return {"audio_langs": list(self.default_langs), "sub_langs": list(self.default_langs)}
 
     def save(self) -> None:
         try:
@@ -62,4 +72,6 @@ class Config:
         for k, v in data.items():
             if hasattr(cfg, k):
                 setattr(cfg, k, v)
+        if isinstance(data, dict) and "welcome_done" not in data:
+            cfg.welcome_done = True           # ya usaba TuxEnc antes de la bienvenida: no se le toca
         return cfg

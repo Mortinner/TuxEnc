@@ -18,7 +18,7 @@ TuxEnc converts videos to **H.264, H.265, AV1 and VP9**, just like HandBrake, bu
 0. Download the zip of the **[latest release](https://github.com/Mortinner/TuxEnc/releases/latest)** (`TuxEnc-…-linux-x86_64.zip`). Optionally verify it with `sha256sum -c SHA256SUMS`.
 1. Unzip it anywhere.
 2. Double-click **`TuxEnc-…-x86_64.AppImage`**.
-3. The first time, TuxEnc asks whether to **integrate it into the system**. If you accept, it appears in the applications menu and on the desktop. You can then delete the folder you downloaded.
+3. The first time, TuxEnc welcomes you and asks for your **language**: it is used for the interface, for show and movie titles, and as the preferred language for audio and subtitles (you can change each one later in Preferences). The same window offers to **add TuxEnc to the applications menu** and the desktop. You can then delete the folder you downloaded.
 
 ### Doesn't open with a double-click?
 
@@ -93,6 +93,8 @@ In **☰ → Preferences → Updates** you can turn the check off, check now or 
 
 You can also update by hand, as with versions before 1.2.7: download the new version and open its AppImage, even if TuxEnc is open. It asks whether to update; if you accept, it closes the running TuxEnc (waiting videos are kept), replaces it and opens the new version.
 
+Since 1.4.0 the AppImage also carries update information, so tools such as **AppImageUpdate** or **Gear Lever** can update it too (they download only the parts that changed).
+
 ## Uninstall
 
 Open the applications menu and choose **"Uninstall TuxEnc"**. It removes the program, shortcuts, icons, your settings, any keys you entered and the rename history. **Your videos are not touched.** The system is left exactly as it was.
@@ -151,7 +153,7 @@ TuxEnc convierte vídeos a **H.264, H.265, AV1 y VP9**, igual que HandBrake, per
 0. Descarga el zip de la **[última versión](https://github.com/Mortinner/TuxEnc/releases/latest)** (`TuxEnc-…-linux-x86_64.zip`). Si quieres, comprueba la descarga con `sha256sum -c SHA256SUMS`.
 1. Descomprime este zip donde quieras.
 2. Haz doble clic en **`TuxEnc-…-x86_64.AppImage`**.
-3. La primera vez, TuxEnc te pregunta si quieres **integrarlo en el sistema**. Si dices que sí, aparecerá en el menú de aplicaciones y en el escritorio. Después puedes borrar la carpeta que descargaste.
+3. La primera vez, TuxEnc te da la bienvenida y te pide el **idioma**: se usa para la interfaz, para los títulos de series y películas, y como idioma preferido de audio y subtítulos (cada cosa se puede cambiar después en Preferencias). En la misma ventana te ofrece **añadir TuxEnc al menú de aplicaciones** y al escritorio. Después puedes borrar la carpeta que descargaste.
 
 ### ¿No se abre con doble clic?
 
@@ -225,6 +227,8 @@ Desde la 1.2.7, **TuxEnc se actualiza solo.** Cada vez que se abre mira si hay u
 En **☰ → Preferencias → Actualizaciones** puedes desactivar la comprobación, buscar a mano o **volver a la versión anterior**.
 
 También puedes actualizar a mano, como con las versiones anteriores a la 1.2.7: descarga la versión nueva y abre su AppImage aunque TuxEnc esté abierto. Te preguntará si quieres actualizar; si dices que sí, cierra el TuxEnc abierto (los vídeos en espera se conservan), lo sustituye y abre la versión nueva.
+
+Desde la 1.4.0, el AppImage lleva también la información de actualización, así que herramientas como **AppImageUpdate** o **Gear Lever** también pueden actualizarlo (solo descargan las partes que cambian).
 
 ## Desinstalar
 

@@ -4,12 +4,21 @@ Todos los cambios importantes de TuxEnc se anotan aquí. El formato sigue [Keep 
 
 All notable changes to TuxEnc are listed here (Spanish first, English below each version).
 
-## [Sin publicar] · Unreleased
+## [1.4.0] - 2026-12-11
+
+### Añadido
+- **Bienvenida en el primer arranque, con el idioma.** TuxEnc pregunta en qué idioma lo quieres usar, con el del sistema ya elegido. Ese idioma se usa para la interfaz, para los títulos de series y películas al renombrar y como idioma preferido de audio y subtítulos: en inglés, audio y subtítulos en inglés y luego en español, y títulos en inglés; en español, al revés. Los textos de la ventana cambian al momento al elegir otro idioma. Después, cambiar el idioma de la interfaz solo cambia la interfaz; lo demás se ajusta en Preferencias.
+  - La misma ventana ofrece añadir TuxEnc al menú de aplicaciones y crear el acceso directo, en lugar de la pregunta de integrar de antes.
+  - **Quien ya usaba TuxEnc no la ve** y no se le cambia nada.
+  - Si el sistema pide no integrar los AppImage (appimaged, la prueba de AppImageHub), no sale: se usa el idioma del sistema y se abre directamente la ventana principal.
+- **Información de actualización zsync en el AppImage.** AppImageUpdate, Gear Lever y herramientas parecidas ya pueden actualizar TuxEnc, descargando solo las partes que cambian. Cada Release incluye el archivo `.zsync`. El actualizador de TuxEnc sigue igual, con el zip.
 
 ### Cambiado
 - **Las películas cuyo título empieza por un número van a la carpeta «Numeros»** (en inglés, «Numbers») en vez de a «0-9». Por ejemplo, `Numeros/5 días de guerra (2011) - [1080p].mkv`. El nombre sigue el idioma de los títulos y va sin tilde para que sea igual en cualquier sistema de archivos. Las películas que ya estaban en «0-9» no se mueven.
 
 ### English
+- Added: first-start welcome window that asks for the language (the system one preselected). It sets the interface language, the title language for renaming and the preferred audio and subtitle languages; changing the interface language later only changes the interface. It also offers to add TuxEnc to the applications menu, replacing the old integration question. Existing users don't see it and nothing changes for them; with AppImageKit's `no_desktopintegration` it is skipped and the system language is used.
+- Added: zsync update information in the AppImage, so AppImageUpdate, Gear Lever and similar tools can update TuxEnc downloading only the changed parts; each Release ships the `.zsync` file. TuxEnc's own updater is unchanged.
 - Changed: movies whose title starts with a number go to a “Numbers” folder (“Numeros” in Spanish) instead of “0-9”, following the title language. Movies already in “0-9” are not moved.
 
 ## [1.3.9] - 2026-11-29
