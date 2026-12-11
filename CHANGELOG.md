@@ -4,6 +4,14 @@ Todos los cambios importantes de TuxEnc se anotan aquí. El formato sigue [Keep 
 
 All notable changes to TuxEnc are listed here (Spanish first, English below each version).
 
+## [Sin publicar] · Unreleased
+
+### Cambiado
+- **Las películas cuyo título empieza por un número van a la carpeta «Numeros»** (en inglés, «Numbers») en vez de a «0-9». Por ejemplo, `Numeros/5 días de guerra (2011) - [1080p].mkv`. El nombre sigue el idioma de los títulos y va sin tilde para que sea igual en cualquier sistema de archivos. Las películas que ya estaban en «0-9» no se mueven.
+
+### English
+- Changed: movies whose title starts with a number go to a “Numbers” folder (“Numeros” in Spanish) instead of “0-9”, following the title language. Movies already in “0-9” are not moved.
+
 ## [1.3.9] - 2026-11-29
 
 ### Corregido

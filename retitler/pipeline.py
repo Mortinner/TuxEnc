@@ -70,11 +70,11 @@ class Resolution:
             if extra:
                 note += " · títulos de " + " y ".join(extra)
             ctx = NameContext(match.title, season, episodes, [t for t in self.titles if t], match.year,
-                              resolution, initial_of(match.title, settings.skip_articles))
+                              resolution, initial_of(match.title, settings.skip_articles, settings.language))
             template = settings.series_template
         else:
             ctx = NameContext(title=match.title, year=match.year, resolution=resolution,
-                              initial=initial_of(match.title, settings.skip_articles))
+                              initial=initial_of(match.title, settings.skip_articles, settings.language))
             template = settings.movie_template
         try:
             return render(template, ctx, ext), note
